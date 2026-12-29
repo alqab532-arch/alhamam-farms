@@ -62,5 +62,14 @@ ${f.price?`<div class="price">${f.price}</div>`:""}
 </div>
 </div>`).join("");
 </script>
-</body>
+</body><script>
+fetch('https://api.github.com/repos/alqab532-arch/alhamam-farms/contents/images')
+.then(r=>r.json())
+.then(files=>{
+  const imgs=files.filter(f=>/\.(jpg|jpeg|png)$/i.test(f.name)).map(f=>f.download_url);
+  document.querySelectorAll('img').forEach((el,i)=>{ if(imgs[i]) el.src=imgs[i]; });
+  const hero=document.querySelector('.hero,header');
+  if(hero&&imgs[0]){hero.style.backgroundImage='url('+imgs[0]+')';hero.style.backgroundSize='cover';hero.style.backgroundPosition='center';}
+});
+</script>
 </html>
