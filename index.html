@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مجموعة مزارع الهمام - السليمانية ميركة بان</title>
+<style>
+*{box-sizing:border-box;font-family:Tahoma,Arial,sans-serif}
+body{margin:0;background:#f7f5ef;color:#1d2b1f}
+header{background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),url('images/cover.jpg') center/cover;color:#fff;text-align:center;padding:70px 20px}
+header h1{margin:0 0 10px;font-size:34px}
+.links{margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.links a{background:#fff;color:#14532d;text-decoration:none;padding:11px 20px;border-radius:30px;font-weight:bold}
+.links a.wa{background:#25d366;color:#fff}
+main{max-width:1100px;margin:auto;padding:25px 15px 50px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.12)}
+.card img{width:100%;height:230px;object-fit:cover;display:block}
+.body{padding:18px}
+.price{color:#15803d;font-weight:bold;font-size:20px}
+.features{color:#555;line-height:1.9;margin:10px 0}
+.book{display:block;text-align:center;background:#25d366;color:#fff;text-decoration:none;padding:13px;border-radius:12px;font-weight:bold}
+footer{text-align:center;padding:25px;background:#14532d;color:#fff}
+footer a{color:#fff;margin:0 8px}
+</style>
+</head>
+<body>
+<header>
+<h1>مجموعة مزارع الهمام</h1>
+<p>السليمانية - ميركة بان | مزارع للإيجار اليومي</p>
+<div class="links">
+<a class="wa" href="https://wa.me/9647750416241">احجز واتساب</a>
+<a href="https://www.tiktok.com/@h96uhh">تيك توك</a>
+<a href="https://www.facebook.com/share/g/1ABHuTyiv8/">فيسبوك</a>
+</div>
+</header>
+<main><div class="grid" id="grid"></div></main>
+<footer>
+مجموعة مزارع الهمام - ميركة بان، السليمانية<br><br>
+<a href="https://wa.me/9647750416241">واتساب: 07750416241</a>
+<a href="https://www.tiktok.com/@h96uhh">تيك توك</a>
+<a href="https://www.facebook.com/share/g/1ABHuTyiv8/">فيسبوك</a>
+</footer>
+<script>
+const phone="9647750416241";
+const farms=[
+{name:"مزرعة الهمام 1",price:"",img:"images/hamam1.jpg",features:"مسبح - حديقة - جلسات خارجية - مطبخ مجهز"},
+{name:"مزرعة الهمام 2",price:"",img:"images/hamam2.jpg",features:"مسبح - حديقة - جلسات خارجية - مطبخ مجهز"},
+{name:"مزرعة الهمام 3",price:"",img:"images/hamam3.jpg",features:"مسبح - حديقة - جلسات خارجية - مطبخ مجهز"},
+{name:"مزرعة الهمام 4",price:"",img:"images/hamam4.jpg",features:"مسبح - حديقة - جلسات خارجية - مطبخ مجهز"},
+{name:"مزرعة الهمام 5",price:"",img:"images/hamam5.jpg",features:"مسبح - حديقة - جلسات خارجية - مطبخ مجهز"},
+{name:"مزرعة الهمام 6",price:"",img:"images/hamam6.jpg",features:"مسبح - حديقة - جلسات خارجية - مطبخ مجهز"}
+];
+document.getElementById("grid").innerHTML=farms.map(f=>`
+<div class="card">
+<img src="${f.img}" alt="${f.name}">
+<div class="body">
+<h2>${f.name}</h2>
+${f.price?`<div class="price">${f.price}</div>`:""}
+<div class="features">${f.features}</div>
+<a class="book" href="https://wa.me/${phone}?text=${encodeURIComponent('سلام، أريد أحجز '+f.name)}">احجز هاي المزرعة واتساب</a>
+</div>
+</div>`).join("");
+</script>
+</body>
+</html>
